@@ -10,6 +10,10 @@ const PUBLIC_ROUTES = [
   { path: "/reading", priority: 0.7, changeFrequency: "monthly" },
   { path: "/quotes", priority: 0.7, changeFrequency: "monthly" },
   { path: "/gcp-study-guides", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/slate", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/slate/support", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/slate/privacy", priority: 0.5, changeFrequency: "yearly" },
+  { path: "/slate/terms", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.6, changeFrequency: "yearly" },
 ];
 
