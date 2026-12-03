@@ -26,13 +26,16 @@ jobs:
 
     - name: Update README badge
       if: steps.semantic.outputs.new_release_published == 'true'
+      env:
+        TAG_NAME: ${{ steps.semantic.outputs.new_release_git_tag }}
       run: |
-        TAG_NAME="${{ steps.semantic.outputs.new_release_git_tag }}"
         echo "Updating badge to version: $TAG_NAME"
         sed -i -E "s/release-[a-zA-Z0-9.-]+-blue/release-${TAG_NAME}-blue/" README.md
 
     - name: Commit and push changes
       if: steps.semantic.outputs.new_release_published == 'true'
+      env:
+        TAG_NAME: ${{ steps.semantic.outputs.new_release_git_tag }}
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -41,7 +44,7 @@ jobs:
         
         if [[ -n $(git status -s) ]]; then
           git add README.md
-          git commit -m "docs: update release badge to ${{ steps.semantic.outputs.new_release_git_tag }} [skip ci]"
+          git commit -m "docs: update release badge to ${TAG_NAME} [skip ci]"
           git push
         else
           echo "No changes to commit"

@@ -5,8 +5,10 @@
 name: Deploy
 
 on:
-  # Runs on pushes targeting the default branch
+  # Runs on pushes and pull requests targeting the default branch
   push:
+    branches: ["main"]
+  pull_request:
     branches: ["main"]
 
   # Allows you to run this workflow manually from the Actions tab
@@ -73,20 +75,23 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Lint
+        run: npm run lint
+      - name: Run unit tests
+        run: npm test
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
         env:
-          NEXT_PUBLIC_GH_ACCESS_TOKEN: ${{ secrets.NEXT_PUBLIC_GH_ACCESS_TOKEN }}
-          NEXT_PUBLIC_MAIL_SERVICE: ${{ secrets.NEXT_PUBLIC_MAIL_SERVICE }}
-          NEXT_PUBLIC_MAIL_TEMPLATE: ${{ secrets.NEXT_PUBLIC_MAIL_TEMPLATE }}
-          NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload artifact
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v4
         with:
           path: ./out
 
   # Deployment job
   deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

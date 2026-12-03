@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { FiGithub, FiStar, FiGitBranch, FiExternalLink } from "react-icons/fi";
+import { safeExternalUrl } from "@/lib/url";
 import styles from "./Portfolio.module.scss";
 
 export default function ProjectCard({ project }) {
@@ -14,6 +15,8 @@ export default function ProjectCard({ project }) {
     
     const yTransform = useTransform(scrollYProgress, [0, 1], [50, 0]);
     const opacityTransform = useTransform(scrollYProgress, [0, 1], [0, 1]);
+    const safeHomepage = safeExternalUrl(project.homepage);
+    const safeRepoUrl = safeExternalUrl(project.url);
 
     return (
         <motion.div
@@ -27,9 +30,9 @@ export default function ProjectCard({ project }) {
                     <FiGithub />
                 </div>
                 <div className={styles.links}>
-                    {project.homepage && (
+                    {safeHomepage && (
                         <a
-                            href={project.homepage}
+                            href={safeHomepage}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.linkIcon}
@@ -37,14 +40,16 @@ export default function ProjectCard({ project }) {
                             <FiExternalLink />
                         </a>
                     )}
-                    <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.linkIcon}
-                    >
-                        <FiGithub />
-                    </a>
+                    {safeRepoUrl && (
+                        <a
+                            href={safeRepoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.linkIcon}
+                        >
+                            <FiGithub />
+                        </a>
+                    )}
                 </div>
             </div>
 
