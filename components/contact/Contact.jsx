@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FiMail, FiMapPin, FiCalendar } from "react-icons/fi";
+import { FiMail, FiMapPin, FiLinkedin } from "react-icons/fi";
 import { contactData } from "../../data/contactData";
 import styles from "./Contact.module.scss";
 
 const ICONS = {
     email: FiMail,
     location: FiMapPin,
-    birthday: FiCalendar,
+    linkedin: FiLinkedin,
 };
 
 export default function Contact() {
@@ -32,6 +32,8 @@ export default function Contact() {
                     <motion.a
                         key={item.id}
                         href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noopener noreferrer" : undefined}
                         className={styles.card}
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}

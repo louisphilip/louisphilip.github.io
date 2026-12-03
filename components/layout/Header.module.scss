@@ -37,7 +37,8 @@
 
 .desktopNav {
     display: flex;
-    gap: 30px;
+    align-items: center;
+    gap: 24px;
 
     @include tablet {
         display: none;
@@ -50,6 +51,7 @@
     color: var(--text-secondary);
     transition: color var(--transition-fast);
     padding: 5px 0;
+    white-space: nowrap;
 
     &:hover,
     &.active {
@@ -70,7 +72,31 @@
 .actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
+}
+
+.contactCta {
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-color);
+    border: 1px solid rgba(14, 165, 233, 0.45);
+    background: rgba(14, 165, 233, 0.08);
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+
+    &:hover,
+    &.contactCtaActive {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: #ffffff;
+        box-shadow: var(--shadow-glow);
+    }
+
+    @include tablet {
+        display: none;
+    }
 }
 
 .socialLink {

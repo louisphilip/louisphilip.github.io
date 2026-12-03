@@ -1,4 +1,5 @@
 import Contact from "@/components/contact/Contact";
+import PageHeader from "@/components/shared/PageHeader";
 
 export const metadata = {
     title: "Contact | Louis Philip",
@@ -8,12 +9,11 @@ export const metadata = {
 export default function ContactPage() {
     return (
         <div className="container section">
-            <div style={{ marginBottom: '60px' }}>
-                <h1 style={{ fontSize: '48px', marginBottom: '20px' }}>Get in Touch</h1>
-                <p style={{ fontSize: '18px', lineHeight: '1.8', color: 'var(--text-secondary)', maxWidth: '800px' }}>
-                    I&apos;m always open to discussing new projects, creative ideas or opportunities to be part of your visions.
-                </p>
-            </div>
+            <PageHeader
+                title="Get in"
+                accent="Touch"
+                subtitle="I'm always open to discussing new projects, cloud architecture ideas, or opportunities to collaborate."
+            />
 
             <Contact />
         </div>

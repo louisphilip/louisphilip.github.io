@@ -11,14 +11,12 @@ import { profileInfo } from "../../data/profileInfo";
 import styles from "./Header.module.scss";
 
 const navItems = [
-    { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Writing", path: "/writing" },
     { name: "Reading", path: "/reading" },
     { name: "Quotes", path: "/quotes" },
     { name: "Portfolio", path: "/portfolio" },
     { name: "GCP Study Labs", path: "/gcp-study-guides" },
-    { name: "Contact", path: "/contact" },
 ];
 
 export default function Header() {
@@ -70,6 +68,12 @@ export default function Header() {
                 </nav>
 
                 <div className={styles.actions}>
+                    <Link
+                        href="/contact"
+                        className={`${styles.contactCta} ${pathname === "/contact" ? styles.contactCtaActive : ""}`}
+                    >
+                        Contact
+                    </Link>
                     <a
                         href={profileInfo.socials.github}
                         target="_blank"
@@ -111,6 +115,12 @@ export default function Header() {
                                     {item.name}
                                 </Link>
                             ))}
+                            <Link
+                                href="/contact"
+                                className={`${styles.mobileLink} ${pathname === "/contact" ? styles.active : ""}`}
+                            >
+                                Contact
+                            </Link>
                             <div className={styles.mobileSocials}>
                                 <a href={profileInfo.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                                     <FiGithub aria-hidden="true" />
