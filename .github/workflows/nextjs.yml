@@ -8,6 +8,10 @@ on:
   # Runs on pushes and pull requests targeting the default branch
   push:
     branches: ["main"]
+    paths-ignore:
+      - "README.md"
+      - "CHANGELOG.md"
+      - "docs/**"
   pull_request:
     branches: ["main"]
 
