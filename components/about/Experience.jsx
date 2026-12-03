@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { experiences } from "../../data/experience";
 import styles from "./About.module.scss";
 
-const TimelineItem = ({ item, index }) => {
+const TimelineItem = ({ item }) => {
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({
         target: ref,
@@ -36,8 +36,8 @@ export default function Experience() {
         <div className={styles.experienceSection}>
             <h3 className={styles.sectionTitle}>Experience</h3>
             <div className={styles.timeline}>
-                {experiences.map((item, index) => (
-                    <TimelineItem key={item.id} item={item} index={index} />
+                {experiences.map((item) => (
+                    <TimelineItem key={item.id} item={item} />
                 ))}
             </div>
         </div>
