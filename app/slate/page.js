@@ -1,9 +1,8 @@
 import Link from "next/link";
-import PageHeader from "@/components/shared/PageHeader";
 import styles from "./slate.module.scss";
 
 export const metadata = {
-    title: "Slate — Focus & Task Matrix | Louis Philip",
+    title: "Slate — Focus & Task Matrix",
     description:
         "Turn mental clutter into calm focus. Prioritize visually with an Eisenhower Matrix, Orbit canvas, and distraction-free Spotlight mode on iPhone, iPad, and Mac.",
 };
@@ -37,31 +36,18 @@ const FEATURES = [
 
 export default function SlatePage() {
     return (
-        <div className="container section">
-            <PageHeader
-                title="Slate"
-                accent="Focus & Task Matrix"
-                subtitle="Turn mental clutter into calm focus. Designed for iPhone, iPad, and Mac with local-first speed and privacy at its core."
-            />
+        <>
+            <div className={styles.pageIntro}>
+                <h1>
+                    Focus &amp; <span className={styles.accentText}>Task Matrix</span>
+                </h1>
+                <p>
+                    Turn mental clutter into calm focus. Designed for iPhone, iPad, and Mac with
+                    local-first speed and privacy at its core.
+                </p>
+            </div>
 
             <div className={styles.wrapper}>
-                <nav className={styles.subnav} aria-label="Slate navigation">
-                    <Link
-                        href="/slate"
-                        className={`${styles.subnavLink} ${styles.subnavLinkActive}`}
-                    >
-                        Overview
-                    </Link>
-                    <Link href="/slate/support" className={styles.subnavLink}>
-                        Support &amp; FAQ
-                    </Link>
-                    <Link href="/slate/privacy" className={styles.subnavLink}>
-                        Privacy Policy
-                    </Link>
-                    <Link href="/slate/terms" className={styles.subnavLink}>
-                        Terms of Use
-                    </Link>
-                </nav>
 
                 <section className={styles.featureGrid}>
                     {FEATURES.map((feature) => (
@@ -96,6 +82,6 @@ export default function SlatePage() {
                     </div>
                 </section>
             </div>
-        </div>
+        </>
     );
 }
