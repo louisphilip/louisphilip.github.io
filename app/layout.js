@@ -17,12 +17,30 @@ const outfit = Outfit({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://louisphilipshahim.com"),
   title: "Louis Philip | Personal Portfolio",
-  description: "Personal website of Louis Philip - Software Engineer & Content Creator",
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
+  description: "Personal website of Louis Philip - Cloud Architect, Software Engineer & Content Creator",
+  openGraph: {
+    type: "website",
+    url: "https://louisphilipshahim.com",
+    siteName: "Louis Philip",
+    title: "Louis Philip | Personal Portfolio",
+    description: "Personal website of Louis Philip - Cloud Architect, Software Engineer & Content Creator",
+    images: [
+      {
+        url: "/me.webp",
+        width: 800,
+        height: 800,
+        alt: "Louis Philip",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    creator: "@louisphilip_s",
+    title: "Louis Philip | Personal Portfolio",
+    description: "Personal website of Louis Philip - Cloud Architect, Software Engineer & Content Creator",
+    images: ["/me.webp"],
   },
 };
 

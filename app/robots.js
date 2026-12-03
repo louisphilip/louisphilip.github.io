@@ -1,0 +1,12 @@
+export const dynamic = "force-static";
+
+export default function robots() {
+  return {
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: "/health-routine-7a29e9",
+    },
+    sitemap: "https://louisphilipshahim.com/sitemap.xml",
+  };
+}
