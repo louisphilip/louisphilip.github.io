@@ -1,6 +1,5 @@
 import ReadingList from "@/components/reading/ReadingList";
 import { booksData } from "@/data/books";
-import styles from "@/components/reading/Reading.module.scss";
 
 export const metadata = {
     title: "Reading | Louis Philip",

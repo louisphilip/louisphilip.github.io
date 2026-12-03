@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { FiHeadphones, FiStar } from "react-icons/fi";
+import { FiHeadphones } from "react-icons/fi";
 import styles from "./Reading.module.scss";
 
 export default function BookCard({ book, priority = false }) {

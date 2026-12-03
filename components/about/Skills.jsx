@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { skillData } from "../../data/skills";
 import styles from "./About.module.scss";
 
-const SkillItem = ({ skill, index }) => {
+const SkillItem = ({ skill }) => {
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({
         target: ref,
@@ -43,8 +43,8 @@ export default function Skills() {
         <div className={styles.skillsSection}>
             <h3 className={styles.sectionTitle}>Skills</h3>
             <div className={styles.skillsGrid}>
-                {skillData.map((skill, index) => (
-                    <SkillItem key={skill.id} skill={skill} index={index} />
+                {skillData.map((skill) => (
+                    <SkillItem key={skill.id} skill={skill} />
                 ))}
             </div>
         </div>
