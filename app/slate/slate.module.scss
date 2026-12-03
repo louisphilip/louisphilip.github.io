@@ -1,0 +1,197 @@
+.wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.subnavLink {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: border-color var(--transition-fast), color var(--transition-fast),
+        background var(--transition-fast);
+
+    &:hover {
+        border-color: var(--primary-color);
+        color: var(--text-primary);
+        background: var(--bg-card-hover);
+    }
+}
+
+.subnavLinkActive {
+    border-color: var(--primary-color);
+    color: var(--text-primary);
+    background: rgba(14, 165, 233, 0.14);
+}
+
+.featureGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    @media (max-width: 700px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cardTitle {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+}
+
+.cardText {
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-size: 0.96rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--primary-color);
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(14, 165, 233, 0.28);
+}
+
+.proseCard {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media (max-width: 700px) {
+        padding: 24px;
+    }
+}
+
+.meta {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.sectionBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    h2 {
+        font-size: 1.25rem;
+        color: var(--text-primary);
+    }
+
+    p {
+        color: var(--text-secondary);
+        line-height: 1.7;
+        font-size: 0.98rem;
+    }
+
+    ul {
+        padding-left: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: var(--text-secondary);
+        line-height: 1.65;
+        font-size: 0.96rem;
+    }
+
+    strong {
+        color: var(--text-primary);
+    }
+
+    a {
+        color: var(--primary-color);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: var(--primary-hover);
+        }
+    }
+}
+
+.ctaRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.primaryBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    background: var(--gradient-primary);
+    color: #0b1117;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+
+    &:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+    }
+}
+
+.secondaryBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: border-color var(--transition-fast);
+
+    &:hover {
+        border-color: var(--primary-color);
+    }
+}
+
+.kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+}
