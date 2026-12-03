@@ -1,9 +1,9 @@
 export const profileInfo = {
    name: 'LP Shahim',
    title: 'Cloud Specialist/People Fanatic',
-   imageSrcOne: '/me.svg',
-   imageSrcTwo: '/me.svg',
-   imageSrcThree: '/me.svg',
+   imageSrcOne: '/me.webp',
+   imageSrcTwo: '/me.webp',
+   imageSrcThree: '/me.webp',
    socials: {
       github: 'https://github.com/louisphilip',
       linkedin: 'https://linkedin.com/in/louisphilip',
