@@ -97,8 +97,8 @@ export default function HealthDashboard() {
       <header className={styles.header}>
         <h1>LP&apos;s Performance &amp; Health Dashboard</h1>
         <p>
-          A private, optimized blueprint designed to eliminate lower back pain, stabilize your winged scapula,
-          lower cholesterol, and cure heartburn—so you can safely return to Running, Cycling, Padel, and Golf.
+          A concise, sustainable blueprint to protect your lower back, lower LDL cholesterol,
+          and keep heartburn away—built to keep you strong and flexible for Golf, Padel, Cycling, and Skiing.
         </p>
       </header>
 
@@ -109,9 +109,9 @@ export default function HealthDashboard() {
         <div className={styles.safetyContent}>
           <h4>Active Clinical Constraints &amp; Rules</h4>
           <p>
-            • <strong>Spine Hygiene:</strong> Zero lumbar flexion under load (no traditional sit-ups/crunches; no rounding the back during lifts).<br />
-            • <strong>Heartburn Rule:</strong> Strict curfew—absolutely no food within 3 hours of sleep. No coffee on an empty stomach.<br />
-            • <strong>Cardiovascular Focus:</strong> Keep saturated fats under 7% of daily calories. Focus on soluble fiber &amp; omega-3 fats.
+            • <strong>Spine Hygiene:</strong> Neutral lumbar spine under load—rotate from hips and thoracic spine, skip heavy back squats, crunches, and weighted twists.<br />
+            • <strong>Heartburn Rule:</strong> Moderate portions, no food within 2.5–3 hours of bed, and limit heavy fats, tomato sauces, citrus, fried food, mint, and spice.<br />
+            • <strong>Cholesterol Focus:</strong> Hit 10g+ soluble fiber daily (oats, flax/chia, beans, apples) and swap saturated fats for olive oil, walnuts, avocado, and salmon.
           </p>
         </div>
       </div>
