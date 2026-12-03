@@ -72,6 +72,7 @@ export default function ReadingList({ books }) {
                     <input
                         type="text"
                         placeholder="Search books or authors..."
+                        aria-label="Search books or authors"
                         value={searchQuery}
                         onChange={(e) => {
                             setSearchQuery(e.target.value);
@@ -82,7 +83,8 @@ export default function ReadingList({ books }) {
                 </div>
                 
                 <div className={styles.filterGroup}>
-                    <select 
+                    <select
+                        aria-label="Filter by category"
                         value={filterCategory} 
                         onChange={(e) => {
                             setFilterCategory(e.target.value);
@@ -95,7 +97,8 @@ export default function ReadingList({ books }) {
                         ))}
                     </select>
 
-                    <select 
+                    <select
+                        aria-label="Sort books"
                         value={sortBy} 
                         onChange={(e) => {
                             setSortBy(e.target.value);

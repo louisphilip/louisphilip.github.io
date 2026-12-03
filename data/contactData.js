@@ -2,8 +2,8 @@ export const contactData = [
   {
     id: 1,
     color: "#6AB5B9",
-    fontSize: "22px",
-    iconClass: "fa-regular fa-envelope-open-text",
+    icon: "email",
+    href: "mailto:me@louisphilipshahim.com",
     text: {
       label: "Email",
       value: "me@louisphilipshahim.com",
@@ -12,8 +12,7 @@ export const contactData = [
   {
     id: 2,
     color: "#FD7590",
-    fontSize: "22px",
-    iconClass: "fa-solid fa-location-dot",
+    icon: "location",
     text: {
       label: "Location",
       value: "Johannesburg, South Africa",
@@ -22,8 +21,7 @@ export const contactData = [
   {
     id: 3,
     color: "#C17CEB",
-    fontSize: "22px",
-    iconClass: "fa-light fa-calendar-days",
+    icon: "birthday",
     text: {
       label: "Birthday",
       value: "Nov 6, 1993",
