@@ -13,9 +13,9 @@ export default function WorkoutSplitTab() {
     <div>
       <div className={styles.splitHeader}>
         <div>
-          <h3 style={{ marginBottom: "6px" }}>5-Day Hybrid Rehabilitation Split</h3>
+          <h3 style={{ marginBottom: "6px" }}>3-Day Sustainable Strength Split (35–40 min)</h3>
           <p style={{ fontSize: "14px", color: "var(--text-secondary)", margin: 0 }}>
-            Rebuilds your glutes and hamstrings, corrects scapular posture, and develops safe athletic rotation.
+            Neutral-spine strength for Golf, Padel, Cycling, and Skiing—leave 1–2 reps in reserve and drop to 2 sets on heavy sport days.
           </p>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function WorkoutSplitTab() {
         >
           <FaInfoCircle style={{ color: "var(--primary-color)", fontSize: "18px", flexShrink: 0, marginTop: "2px" }} aria-hidden="true" />
           <p style={{ fontSize: "13px", color: "var(--text-secondary)", margin: 0, lineHeight: "1.4" }}>
-            <strong>Execution Guidance:</strong> On all exercises, focus heavily on mind-muscle connection. Squeeze your glutes at the top of bridges, keep your belly drawn in to stabilize your lower back, and depress your scapula (shoulders down) before drawing back during rows.
+            <strong>Execution Guidance:</strong> Keep your lumbar spine neutral on every lift, drive rotation from your hips and thoracic spine, and aim for 2–3 sport or Zone 2 cycling sessions per week alongside this 3-day split.
           </p>
         </div>
       </div>
