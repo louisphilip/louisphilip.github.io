@@ -1,40 +1,25 @@
-import Link from "next/link";
-import PageHeader from "@/components/shared/PageHeader";
 import styles from "../slate.module.scss";
 
 export const metadata = {
-    title: "Slate Support & FAQ | Louis Philip",
+    title: "Support & FAQ",
     description:
         "Get help with Slate on iPhone, iPad, and Mac — keyboard shortcuts, drag-and-drop tips, cloud sync, account deletion, and direct support.",
 };
 
 export default function SlateSupportPage() {
     return (
-        <div className="container section">
-            <PageHeader
-                title="Slate"
-                accent="Support"
-                subtitle="Quick answers, keyboard shortcuts, and direct support for Slate on iPhone, iPad, and Mac."
-            />
+        <>
+            <div className={styles.pageIntro}>
+                <h1>
+                    Slate <span className={styles.accentText}>Support</span>
+                </h1>
+                <p>
+                    Quick answers, keyboard shortcuts, and direct support for Slate on iPhone,
+                    iPad, and Mac.
+                </p>
+            </div>
 
             <div className={styles.wrapper}>
-                <nav className={styles.subnav} aria-label="Slate navigation">
-                    <Link href="/slate" className={styles.subnavLink}>
-                        Overview
-                    </Link>
-                    <Link
-                        href="/slate/support"
-                        className={`${styles.subnavLink} ${styles.subnavLinkActive}`}
-                    >
-                        Support &amp; FAQ
-                    </Link>
-                    <Link href="/slate/privacy" className={styles.subnavLink}>
-                        Privacy Policy
-                    </Link>
-                    <Link href="/slate/terms" className={styles.subnavLink}>
-                        Terms of Use
-                    </Link>
-                </nav>
 
                 <section className={styles.proseCard}>
                     <div className={styles.sectionBlock}>
@@ -118,6 +103,6 @@ export default function SlateSupportPage() {
                     </div>
                 </section>
             </div>
-        </div>
+        </>
     );
 }

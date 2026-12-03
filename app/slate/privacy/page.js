@@ -1,40 +1,25 @@
-import Link from "next/link";
-import PageHeader from "@/components/shared/PageHeader";
 import styles from "../slate.module.scss";
 
 export const metadata = {
-    title: "Slate Privacy Policy | Louis Philip",
+    title: "Privacy Policy",
     description:
         "Privacy Policy for Slate — how your tasks, account information, and voice input are handled across iOS, iPadOS, macOS, and Web.",
 };
 
 export default function SlatePrivacyPage() {
     return (
-        <div className="container section">
-            <PageHeader
-                title="Slate"
-                accent="Privacy Policy"
-                subtitle="Your tasks are personal. Here is exactly what data Slate handles, why, and how you stay in full control."
-            />
+        <>
+            <div className={styles.pageIntro}>
+                <h1>
+                    Privacy <span className={styles.accentText}>Policy</span>
+                </h1>
+                <p>
+                    Your tasks are personal. Here is exactly what data Slate handles, why, and
+                    how you stay in full control.
+                </p>
+            </div>
 
             <div className={styles.wrapper}>
-                <nav className={styles.subnav} aria-label="Slate navigation">
-                    <Link href="/slate" className={styles.subnavLink}>
-                        Overview
-                    </Link>
-                    <Link href="/slate/support" className={styles.subnavLink}>
-                        Support &amp; FAQ
-                    </Link>
-                    <Link
-                        href="/slate/privacy"
-                        className={`${styles.subnavLink} ${styles.subnavLinkActive}`}
-                    >
-                        Privacy Policy
-                    </Link>
-                    <Link href="/slate/terms" className={styles.subnavLink}>
-                        Terms of Use
-                    </Link>
-                </nav>
 
                 <article className={styles.proseCard}>
                     <p className={styles.meta}>Last updated: December 3, 2026</p>
@@ -147,6 +132,6 @@ export default function SlatePrivacyPage() {
                     </div>
                 </article>
             </div>
-        </div>
+        </>
     );
 }

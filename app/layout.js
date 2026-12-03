@@ -1,7 +1,5 @@
 import { Inter, Outfit } from "next/font/google";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/shared/Footer";
-import AnimatedBackground from "@/components/shared/AnimatedBackground";
+import SiteChrome from "@/components/layout/SiteChrome";
 import "../styles/globals.scss";
 
 const inter = Inter({
@@ -48,12 +46,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="dark">
       <body className={`${inter.variable} ${outfit.variable}`}>
-        <AnimatedBackground />
-        <Header />
-        <main style={{ minHeight: '100vh', paddingTop: 'var(--header-height)' }}>
-          {children}
-        </main>
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
