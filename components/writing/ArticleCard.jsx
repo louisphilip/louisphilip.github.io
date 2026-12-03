@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { FiExternalLink, FiCalendar } from "react-icons/fi";
+import { safeExternalUrl } from "@/lib/url";
 import styles from "./Writing.module.scss";
 
 export default function ArticleCard({ article }) {
@@ -11,12 +12,14 @@ export default function ArticleCard({ article }) {
         month: "short",
         day: "numeric",
     });
+    const safeLink = safeExternalUrl(article.link);
+    const safeThumbnail = safeExternalUrl(article.thumbnail);
 
     return (
         <motion.a
-            href={article.link}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={safeLink ?? undefined}
+            target={safeLink ? "_blank" : undefined}
+            rel={safeLink ? "noopener noreferrer" : undefined}
             className={styles.card}
             whileHover={{ y: -5 }}
             initial={{ opacity: 0, y: 20 }}
@@ -24,9 +27,9 @@ export default function ArticleCard({ article }) {
             viewport={{ once: true }}
         >
             <div className={styles.imageWrapper}>
-                {article.thumbnail ? (
+                {safeThumbnail ? (
                     <Image
-                        src={article.thumbnail}
+                        src={safeThumbnail}
                         alt={article.title}
                         fill
                         className={styles.image}
