@@ -1,5 +1,3 @@
-"use client";
-
 import styles from "./Footer.module.scss";
 import { profileInfo } from "../../data/profileInfo";
 import { FiGithub, FiLinkedin } from "react-icons/fi";
@@ -11,20 +9,20 @@ export default function Footer() {
         <footer className={styles.footer}>
             <div className={`container ${styles.container}`}>
                 <div className={styles.socials}>
-                    <a href={profileInfo.socials.github} target="_blank" rel="noopener noreferrer">
-                        <FiGithub />
+                    <a href={profileInfo.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <FiGithub aria-hidden="true" />
                     </a>
-                    <a href={profileInfo.socials.linkedin} target="_blank" rel="noopener noreferrer">
-                        <FiLinkedin />
+                    <a href={profileInfo.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <FiLinkedin aria-hidden="true" />
                     </a>
-                    <a href={profileInfo.socials.twitter} target="_blank" rel="noopener noreferrer">
-                        <FaXTwitter />
+                    <a href={profileInfo.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                        <FaXTwitter aria-hidden="true" />
                     </a>
-                    <a href={profileInfo.socials.instagram} target="_blank" rel="noopener noreferrer">
-                        <FaInstagram />
+                    <a href={profileInfo.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <FaInstagram aria-hidden="true" />
                     </a>
-                    <a href={profileInfo.socials.credly} target="_blank" rel="noopener noreferrer">
-                        <SiCredly />
+                    <a href={profileInfo.socials.credly} target="_blank" rel="noopener noreferrer" aria-label="Credly">
+                        <SiCredly aria-hidden="true" />
                     </a>
                 </div>
                 <p className={styles.copyright}>

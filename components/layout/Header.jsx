@@ -30,7 +30,7 @@ export default function Header() {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
         };
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
@@ -50,34 +50,22 @@ export default function Header() {
                 </Link>
 
                 {/* Desktop Nav */}
-                <nav className={styles.desktopNav}>
+                <nav className={styles.desktopNav} aria-label="Main navigation">
                     {navItems.map((item) => (
-                        item.external ? (
-                            <a
-                                key={item.name}
-                                href={item.path}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className={styles.navLink}
-                            >
-                                {item.name}
-                            </a>
-                        ) : (
-                            <Link
-                                key={item.name}
-                                href={item.path}
-                                className={`${styles.navLink} ${pathname === item.path ? styles.active : ""
-                                    }`}
-                            >
-                                {item.name}
-                                {pathname === item.path && (
-                                    <motion.div
-                                        layoutId="underline"
-                                        className={styles.underline}
-                                    />
-                                )}
-                            </Link>
-                        )
+                        <Link
+                            key={item.name}
+                            href={item.path}
+                            className={`${styles.navLink} ${pathname === item.path ? styles.active : ""
+                                }`}
+                        >
+                            {item.name}
+                            {pathname === item.path && (
+                                <motion.div
+                                    layoutId="underline"
+                                    className={styles.underline}
+                                />
+                            )}
+                        </Link>
                     ))}
                 </nav>
 
@@ -87,15 +75,18 @@ export default function Header() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.socialLink}
+                        aria-label="GitHub profile"
                     >
-                        <FiGithub />
+                        <FiGithub aria-hidden="true" />
                     </a>
                     <button
+                        type="button"
                         className={styles.menuBtn}
                         onClick={() => setIsOpen(!isOpen)}
                         aria-label="Toggle menu"
+                        aria-expanded={isOpen}
                     >
-                        {isOpen ? <FiX /> : <FiMenu />}
+                        {isOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
                     </button>
                 </div>
             </div>
@@ -121,20 +112,20 @@ export default function Header() {
                                 </Link>
                             ))}
                             <div className={styles.mobileSocials}>
-                                <a href={profileInfo.socials.github} target="_blank" rel="noopener noreferrer">
-                                    <FiGithub />
+                                <a href={profileInfo.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                    <FiGithub aria-hidden="true" />
                                 </a>
-                                <a href={profileInfo.socials.linkedin} target="_blank" rel="noopener noreferrer">
-                                    <FiLinkedin />
+                                <a href={profileInfo.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                    <FiLinkedin aria-hidden="true" />
                                 </a>
-                                <a href={profileInfo.socials.twitter} target="_blank" rel="noopener noreferrer">
-                                    <FaXTwitter />
+                                <a href={profileInfo.socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+                                    <FaXTwitter aria-hidden="true" />
                                 </a>
-                                <a href={profileInfo.socials.instagram} target="_blank" rel="noopener noreferrer">
-                                    <FaInstagram />
+                                <a href={profileInfo.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                    <FaInstagram aria-hidden="true" />
                                 </a>
-                                <a href={profileInfo.socials.credly} target="_blank" rel="noopener noreferrer">
-                                    <SiCredly />
+                                <a href={profileInfo.socials.credly} target="_blank" rel="noopener noreferrer" aria-label="Credly">
+                                    <SiCredly aria-hidden="true" />
                                 </a>
                             </div>
                         </div>

@@ -1,5 +1,6 @@
 import Experience from "@/components/about/Experience";
 import Skills from "@/components/about/Skills";
+import styles from "@/components/about/About.module.scss";
 import { bioData } from "@/data/bioData";
 
 export const metadata = {
@@ -17,7 +18,7 @@ export default function About() {
                 </p>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px' }}>
+            <div className={styles.aboutGrid}>
                 <Experience />
                 <Skills />
             </div>

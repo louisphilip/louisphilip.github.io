@@ -1,32 +1,25 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { FiGithub, FiStar, FiGitBranch, FiExternalLink } from "react-icons/fi";
 import { safeExternalUrl } from "@/lib/url";
 import styles from "./Portfolio.module.scss";
 
 export default function ProjectCard({ project }) {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["0 1", "1.2 1"]
-    });
-    
-    const yTransform = useTransform(scrollYProgress, [0, 1], [50, 0]);
-    const opacityTransform = useTransform(scrollYProgress, [0, 1], [0, 1]);
     const safeHomepage = safeExternalUrl(project.homepage);
     const safeRepoUrl = safeExternalUrl(project.url);
 
     return (
         <motion.div
-            ref={ref}
             className={styles.card}
-            style={{ y: yTransform, opacity: opacityTransform }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
             whileHover={{ y: -5 }}
         >
             <div className={styles.cardHeader}>
-                <div className={styles.folderIcon}>
+                <div className={styles.folderIcon} aria-hidden="true">
                     <FiGithub />
                 </div>
                 <div className={styles.links}>
@@ -36,8 +29,9 @@ export default function ProjectCard({ project }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.linkIcon}
+                            aria-label={`${project.title} homepage`}
                         >
-                            <FiExternalLink />
+                            <FiExternalLink aria-hidden="true" />
                         </a>
                     )}
                     {safeRepoUrl && (
@@ -46,8 +40,9 @@ export default function ProjectCard({ project }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.linkIcon}
+                            aria-label={`${project.title} on GitHub`}
                         >
-                            <FiGithub />
+                            <FiGithub aria-hidden="true" />
                         </a>
                     )}
                 </div>

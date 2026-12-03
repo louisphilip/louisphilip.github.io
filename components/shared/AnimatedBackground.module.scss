@@ -24,6 +24,7 @@
   width: 600px;
   height: 600px;
   background: var(--primary-color);
+  animation: floatBlob1 20s linear infinite;
 }
 
 .blob2 {
@@ -32,6 +33,7 @@
   width: 700px;
   height: 700px;
   background: #2dd4bf; /* Teal color matching our gradient */
+  animation: floatBlob2 25s linear infinite;
 }
 
 .blob3 {
@@ -40,4 +42,33 @@
   width: 500px;
   height: 500px;
   background: var(--secondary-color);
+  animation: floatBlob3 15s linear infinite;
+}
+
+@keyframes floatBlob1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(100px, 50px) rotate(90deg); }
+  50% { transform: translate(0, 100px) rotate(180deg); }
+  75% { transform: translate(-100px, 50px) rotate(270deg); }
+}
+
+@keyframes floatBlob2 {
+  0%, 100% { transform: translate(0, 0) rotate(360deg); }
+  25% { transform: translate(-150px, 100px) rotate(270deg); }
+  50% { transform: translate(0, 0) rotate(180deg); }
+  75% { transform: translate(150px, -100px) rotate(90deg); }
+}
+
+@keyframes floatBlob3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -100px) scale(1.2); }
+  66% { transform: translate(-50px, 50px) scale(0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob1,
+  .blob2,
+  .blob3 {
+    animation: none;
+  }
 }

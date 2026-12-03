@@ -19,11 +19,26 @@ export default async function Portfolio() {
                 </p>
             </div>
 
-            <div className={styles.grid}>
-                {projects.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
-                ))}
-            </div>
+            {projects.length > 0 ? (
+                <div className={styles.grid}>
+                    {projects.map((project) => (
+                        <ProjectCard key={project.id} project={project} />
+                    ))}
+                </div>
+            ) : (
+                <p style={{ color: 'var(--text-secondary)', fontSize: '18px' }}>
+                    Unable to load starred repositories right now. Visit my{" "}
+                    <a
+                        href="https://github.com/louisphilip?tab=stars"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: 'var(--primary-color)', textDecoration: 'underline' }}
+                    >
+                        GitHub stars
+                    </a>{" "}
+                    directly.
+                </p>
+            )}
         </div>
     );
 }
