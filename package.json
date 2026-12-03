@@ -12,7 +12,7 @@
   "dependencies": {
     "dompurify": "^3.4.14",
     "framer-motion": "^12.26.1",
-    "next": "^16.3.2",
+    "next": "^16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-icons": "^5.7.0",
@@ -21,7 +21,7 @@
   "devDependencies": {
     "baseline-browser-mapping": "^2.11.41",
     "eslint": "^9",
-    "eslint-config-next": "^16.3.4"
+    "eslint-config-next": "^16.4.6"
   },
   "overrides": {
     "eslint": {
