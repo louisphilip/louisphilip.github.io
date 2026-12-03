@@ -1,0 +1,33 @@
+@use '../../styles/mixins' as *;
+
+.header {
+    margin-bottom: 56px;
+
+    @include mobile {
+        margin-bottom: 40px;
+    }
+}
+
+.title {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.accent {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 18px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    max-width: 760px;
+
+    @include mobile {
+        font-size: 16px;
+    }
+}

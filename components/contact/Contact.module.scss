@@ -24,12 +24,13 @@
 }
 
 .iconWrapper {
-    font-size: 32px;
+    font-size: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 60px;
     height: 60px;
+    flex-shrink: 0;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 50%;
 }
@@ -49,5 +50,5 @@
     font-size: 18px;
     color: var(--text-primary);
     font-weight: 600;
-    word-break: break-all;
+    overflow-wrap: anywhere;
 }

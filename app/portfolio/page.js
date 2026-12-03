@@ -1,10 +1,11 @@
 import ProjectCard from "@/components/portfolio/ProjectCard";
+import PageHeader from "@/components/shared/PageHeader";
 import { fetchStarredRepos } from "@/lib/github";
 import styles from "@/components/portfolio/Portfolio.module.scss";
 
 export const metadata = {
     title: "Portfolio | Louis Philip",
-    description: "A collection of repositories I've starred on GitHub.",
+    description: "Featured cloud projects, study labs, and repositories I've starred on GitHub.",
 };
 
 export default async function Portfolio() {
@@ -12,12 +13,11 @@ export default async function Portfolio() {
 
     return (
         <div className="container section">
-            <div style={{ marginBottom: '60px' }}>
-                <h1 style={{ fontSize: '48px', marginBottom: '20px' }}>Starred Repos</h1>
-                <p style={{ fontSize: '18px', lineHeight: '1.8', color: 'var(--text-secondary)', maxWidth: '800px' }}>
-                    A collection of interesting repositories I&apos;ve discovered and starred on GitHub.
-                </p>
-            </div>
+            <PageHeader
+                title="Portfolio &"
+                accent="Stars"
+                subtitle="A collection of interesting repositories I've discovered and starred on GitHub."
+            />
 
             {projects.length > 0 ? (
                 <div className={styles.grid}>

@@ -20,11 +20,13 @@ export const contactData = [
   },
   {
     id: 3,
-    color: "#C17CEB",
-    icon: "birthday",
+    color: "#0EA5E9",
+    icon: "linkedin",
+    href: "https://linkedin.com/in/louisphilip",
+    external: true,
     text: {
-      label: "Birthday",
-      value: "Nov 6, 1993",
+      label: "LinkedIn",
+      value: "linkedin.com/in/louisphilip",
     },
   },
 ];

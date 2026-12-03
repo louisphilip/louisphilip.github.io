@@ -1,4 +1,5 @@
 import ReadingList from "@/components/reading/ReadingList";
+import PageHeader from "@/components/shared/PageHeader";
 import { booksData } from "@/data/books";
 
 export const metadata = {
@@ -9,13 +10,11 @@ export const metadata = {
 export default function Reading() {
     return (
         <div className="container section">
-            <div style={{ marginBottom: '60px' }}>
-                <h1 style={{ fontSize: '48px', marginBottom: '20px' }}>Reading List</h1>
-                <p style={{ fontSize: '18px', lineHeight: '1.8', color: 'var(--text-secondary)', maxWidth: '800px' }}>
-                    Books are a uniquely portable magic. Here are some of the books that have shaped my thinking.
-                    Most of these are from my Audible library.
-                </p>
-            </div>
+            <PageHeader
+                title="Reading"
+                accent="List"
+                subtitle="Books are a uniquely portable magic. Here are some of the books that have shaped my thinking — mostly from my Audible library."
+            />
 
             <ReadingList books={booksData} />
         </div>
