@@ -46,37 +46,24 @@
     color: var(--text-primary);
 }
 
-.brandMark {
-    width: 24px;
-    height: 24px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3px;
-    padding: 3px;
+.brandIcon {
+    width: 28px;
+    height: 28px;
     border-radius: 7px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-
-    span {
-        border-radius: 2px;
-        display: block;
-    }
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    display: block;
+    flex-shrink: 0;
 }
 
-.q1 {
-    background: #fb7185;
-}
-
-.q2 {
-    background: #38bdf8;
-}
-
-.q3 {
-    background: #fbbf24;
-}
-
-.q4 {
-    background: #34d399;
+.heroAppIcon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 6px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    display: block;
 }
 
 .brandName {
