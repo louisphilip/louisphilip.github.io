@@ -1,37 +1,46 @@
 import Image from "next/image";
 import Link from "next/link";
+import SlateShowcase from "@/components/slate/SlateShowcase";
 import styles from "./slate.module.scss";
 
 export const metadata = {
     title: "Slate — Focus & Task Matrix",
     description:
-        "Turn mental clutter into calm focus. Prioritize visually with an Eisenhower Matrix, Orbit canvas, and distraction-free Spotlight mode on iPhone, iPad, and Mac.",
+        "Turn mental clutter into calm focus. Prioritize visually with an Eisenhower Matrix, Orbit Arena, and distraction-free Deep Focus mode on iPhone, iPad, and Mac.",
 };
 
-const FEATURES = [
+const QUADRANT_CARDS = [
     {
-        badge: "Prioritize",
+        badge: "Do First · #now",
+        toneClass: styles.toneCoral,
+        cardClass: styles.quadrantCoral,
         title: "Eisenhower Matrix",
         description:
-            "Organize what matters into Do First, Schedule, Delegate, and Declutter with effortless drag-and-drop and instant inline editing.",
+            "Organize what matters across Do First, Schedule, Delegate, and Declutter with effortless drag-and-drop and instant inline editing.",
     },
     {
-        badge: "Visualize",
-        title: "Interactive Orbit Canvas",
+        badge: "Schedule · #plan",
+        toneClass: styles.toneCyan,
+        cardClass: styles.quadrantCyan,
+        title: "Interactive Orbit Arena",
         description:
-            "Zoom out on your workload as a living spatial canvas, pan smoothly, and drag any task straight into the 4-quadrant priority dock.",
+            "Step back onto a living gravitational canvas, pan smoothly, and pull urgent work inward toward your glowing Do Now core.",
     },
     {
-        badge: "Focus",
-        title: "Spotlight Mode",
+        badge: "Delegate · #who",
+        toneClass: styles.toneAmber,
+        cardClass: styles.quadrantAmber,
+        title: "Rule of One Deep Focus",
         description:
-            "Tap any task to isolate it in a calm, distraction-free focus view with zero competing noise and subtle celebratory micro-interactions.",
+            "Tap any task to isolate it in a distraction-free 25-minute timer session with gentle Defer and celebratory Complete feedback.",
     },
     {
-        badge: "Capture",
-        title: "Keystroke & Voice Entry",
+        badge: "Declutter · #drop",
+        toneClass: styles.toneLavender,
+        cardClass: styles.quadrantLavender,
+        title: "Instant Capture & Sunset Fade",
         description:
-            "Capture tasks from anywhere on Mac with global hotkeys (⌥Space / ⌘⇧Space), categorize with ⌥0–⌥4, or dictate tasks naturally with voice.",
+            "Capture thoughts anywhere on Mac (⌥Space / ⌘⇧Space) or via voice, auto-route hashtags, and let untouched clutter fade naturally.",
     },
 ];
 
@@ -42,45 +51,66 @@ export default function SlatePage() {
                 <Image
                     src="/slate-app-icon.png"
                     alt="Slate app icon"
-                    width={64}
-                    height={64}
+                    width={72}
+                    height={72}
                     className={styles.heroAppIcon}
                     priority
                 />
-                <h1>
-                    Focus &amp; <span className={styles.accentText}>Task Matrix</span>
-                </h1>
+                <span className={styles.platformPill}>
+                    <span className={styles.platformDot} aria-hidden="true" />
+                    iPhone · iPad · Mac
+                </span>
+                <h1>Focus without the noise.</h1>
                 <p>
-                    Turn mental clutter into calm focus. Designed for iPhone, iPad, and Mac with
-                    local-first speed and privacy at its core.
+                    Turn mental clutter into calm clarity. Prioritize visually with a tactile
+                    Eisenhower Matrix, spatial Orbit Arena, and distraction-free Deep Focus.
                 </p>
+                <div className={styles.ctaRow}>
+                    <Link href="/slate/support" className={styles.primaryBtn}>
+                        Get Support &amp; Shortcuts
+                    </Link>
+                    <Link href="/slate/privacy" className={styles.secondaryBtn}>
+                        Privacy Policy
+                    </Link>
+                </div>
             </div>
 
             <div className={styles.wrapper}>
+                <SlateShowcase />
 
-                <section className={styles.featureGrid}>
-                    {FEATURES.map((feature) => (
-                        <div key={feature.title} className={styles.card}>
-                            <span className={styles.badge}>{feature.badge}</span>
-                            <h2 className={styles.cardTitle}>{feature.title}</h2>
-                            <p className={styles.cardText}>{feature.description}</p>
+                <div className={styles.sectionHeaderRow}>
+                    <h2>Four quadrants. Zero friction.</h2>
+                    <p>Every workflow in Slate shares the same calm, physics-inspired clarity.</p>
+                </div>
+
+                <section className={styles.bentoGrid} aria-label="Core Slate capabilities">
+                    {QUADRANT_CARDS.map((card) => (
+                        <div key={card.title} className={`${styles.bentoCard} ${card.cardClass}`}>
+                            <div className={styles.quadrantHeader}>
+                                <span className={`${styles.modeEyebrow} ${card.toneClass}`}>
+                                    {card.badge}
+                                </span>
+                            </div>
+                            <h3 className={styles.cardTitle}>{card.title}</h3>
+                            <p className={styles.cardText}>{card.description}</p>
                         </div>
                     ))}
                 </section>
 
-                <section className={styles.proseCard}>
+                <section className={styles.groupedCard}>
                     <div className={styles.sectionBlock}>
                         <h2>Local-First &amp; Private by Design</h2>
                         <p>
                             Slate works completely offline with zero account required. Optional cloud
-                            sync lets you keep your tasks in sync across iPhone, iPad, and Mac using
-                            Sign in with Apple or Google, with zero third-party ad tracking.
+                            sync keeps your tasks updated across iPhone, iPad, and Mac using Sign in
+                            with Apple or Google — with zero third-party ad tracking and full in-app
+                            account deletion.
                         </p>
                     </div>
 
-                    <div className={styles.ctaRow}>
+                    <div className={styles.ctaRowStart}>
                         <Link href="/slate/support" className={styles.primaryBtn}>
-                            Get Support &amp; Shortcuts
+                            Support &amp; FAQ
                         </Link>
                         <Link href="/slate/privacy" className={styles.secondaryBtn}>
                             Read Privacy Policy

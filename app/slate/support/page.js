@@ -4,8 +4,53 @@ import styles from "../slate.module.scss";
 export const metadata = {
     title: "Support & FAQ",
     description:
-        "Get help with Slate on iPhone, iPad, and Mac — keyboard shortcuts, drag-and-drop tips, cloud sync, account deletion, and direct support.",
+        "Get help with Slate on iPhone, iPad, and Mac — smart tags, keyboard shortcuts, drag-and-drop tips, cloud sync, account deletion, and direct support.",
 };
+
+const SMART_TAGS = [
+    { tag: "#now", label: "Do First", toneClass: styles.toneCoral },
+    { tag: "#plan", label: "Schedule", toneClass: styles.toneCyan },
+    { tag: "#who", label: "Delegate", toneClass: styles.toneAmber },
+    { tag: "#drop", label: "Declutter", toneClass: styles.toneLavender },
+];
+
+const SHORTCUTS = [
+    {
+        action: "Open Quick Entry from anywhere on Mac",
+        keys: ["⌥Space", "⌘⇧Space"],
+    },
+    {
+        action: "Assign Inbox, Do First, Schedule, Delegate, or Declutter",
+        keys: ["⌥0 – ⌥4", "⌘0 – ⌘4"],
+    },
+    {
+        action: "Save task in Quick Entry or Edit modal",
+        keys: ["⌘Enter"],
+    },
+    {
+        action: "Dismiss modal or exit Spotlight Deep Focus",
+        keys: ["Esc"],
+    },
+];
+
+function ChevronIcon() {
+    return (
+        <svg
+            className={styles.faqChevron}
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <polyline points="6 9 12 15 18 9" />
+        </svg>
+    );
+}
 
 export default function SlateSupportPage() {
     return (
@@ -16,28 +61,25 @@ export default function SlateSupportPage() {
                     alt="Slate app icon"
                     width={64}
                     height={64}
-                    className={styles.heroAppIcon}
+                    className={styles.heroAppIconCompact}
                     priority
                 />
-                <h1>
-                    Slate <span className={styles.accentText}>Support</span>
-                </h1>
+                <h1>Slate Support</h1>
                 <p>
-                    Quick answers, keyboard shortcuts, and direct support for Slate on iPhone,
-                    iPad, and Mac.
+                    Quick answers, smart tags, Mac keyboard shortcuts, and direct support for Slate on
+                    iPhone, iPad, and Mac.
                 </p>
             </div>
 
             <div className={styles.wrapper}>
-
-                <section className={styles.proseCard}>
+                <section className={styles.groupedCard}>
                     <div className={styles.sectionBlock}>
                         <h2>Contact Support</h2>
                         <p>
                             Have a question, found a bug, or want to request a feature? Reach out
                             directly and I&rsquo;ll get back to you as soon as possible.
                         </p>
-                        <div className={styles.ctaRow}>
+                        <div className={styles.ctaRowStart}>
                             <a
                                 href="mailto:me@louisphilipshahim.com?subject=Slate%20Support"
                                 className={styles.primaryBtn}
@@ -54,61 +96,106 @@ export default function SlateSupportPage() {
                             </a>
                         </div>
                     </div>
+                </section>
 
+                <section className={styles.groupedCard}>
                     <div className={styles.sectionBlock}>
+                        <h2>Brain Dump Smart Tags</h2>
+                        <p>
+                            Include a shorthand hashtag or natural due date (such as{" "}
+                            <strong>today</strong> or <strong>tomorrow</strong>) anywhere in Brain
+                            Dump or Quick Entry to route tasks automatically.
+                        </p>
+                        <div className={styles.tagStrip}>
+                            {SMART_TAGS.map((item) => (
+                                <span key={item.tag} className={`${styles.tagPill} ${item.toneClass}`}>
+                                    <code>{item.tag}</code>
+                                    <span>· {item.label}</span>
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className={styles.groupedList} aria-label="macOS keyboard shortcuts">
+                    <div className={styles.groupedListHeader}>
                         <h2>macOS Keyboard Shortcuts</h2>
-                        <ul>
-                            <li>
-                                <span className={styles.kbd}>⌥Space</span> or{" "}
-                                <span className={styles.kbd}>⌘⇧Space</span> — Open Quick Entry from
-                                anywhere on Mac
-                            </li>
-                            <li>
-                                <span className={styles.kbd}>⌥0</span> –{" "}
-                                <span className={styles.kbd}>⌥4</span> (or{" "}
-                                <span className={styles.kbd}>⌘0</span> –{" "}
-                                <span className={styles.kbd}>⌘4</span>) — Assign Inbox, Do First,
-                                Schedule, Delegate, or Declutter in Quick Entry &amp; Edit Task
-                            </li>
-                            <li>
-                                <span className={styles.kbd}>⌘Enter</span> — Save task
-                            </li>
-                            <li>
-                                <span className={styles.kbd}>Esc</span> — Close modal or exit Spotlight
-                            </li>
-                        </ul>
+                        <p>Capture and organize tasks without lifting your hands from the keyboard.</p>
+                    </div>
+                    <div>
+                        {SHORTCUTS.map((row) => (
+                            <div key={row.action} className={styles.shortcutRow}>
+                                <span className={styles.shortcutLabel}>{row.action}</span>
+                                <span className={styles.shortcutKeys}>
+                                    {row.keys.map((k) => (
+                                        <kbd key={k} className={styles.kbd}>
+                                            {k}
+                                        </kbd>
+                                    ))}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <section className={styles.groupedList} aria-label="Frequently asked questions">
+                    <div className={styles.groupedListHeader}>
+                        <h2>Frequently Asked Questions</h2>
+                        <p>Everything you need to know about gestures, views, and account data.</p>
                     </div>
 
-                    <div className={styles.sectionBlock}>
-                        <h2>Frequently Asked Questions</h2>
-                        <ul>
-                            <li>
-                                <strong>How do I move tasks between priorities?</strong> In Matrix view,
-                                grab the drag handle (<span className={styles.kbd}>≡</span>) on any task
-                                card to drag immediately across quadrants on iOS or macOS (or press and
-                                hold on touch screens). In Orbit view, drag any node onto the
-                                4-quadrant drop dock that appears at the bottom of the screen.
-                            </li>
-                            <li>
-                                <strong>How do I edit a task&rsquo;s text or priority?</strong> Tap the
-                                pencil icon on any Matrix task card, double-tap a node in Orbit view,
-                                or tap the headline in Spotlight mode.
-                            </li>
-                            <li>
-                                <strong>How do I switch between Matrix and Orbit views?</strong> Open
-                                the sidebar and choose your preferred default workspace view (Matrix or
-                                Orbit).
-                            </li>
-                            <li>
-                                <strong>How do I delete my account and cloud data?</strong> You can
-                                request or perform permanent account and cloud data deletion from
-                                Settings or by emailing{" "}
+                    <div>
+                        <details className={styles.faqItem} open>
+                            <summary className={styles.faqSummary}>
+                                <span>How do I move tasks between priorities?</span>
+                                <ChevronIcon />
+                            </summary>
+                            <div className={styles.faqAnswer}>
+                                In Matrix view, grab the drag handle (<kbd className={styles.kbd}>≡</kbd>)
+                                on any task card to drag immediately across quadrants on iOS or macOS (or
+                                press and hold on touch screens). In Orbit Arena, drag any card toward the
+                                Do Now core or onto the 4-quadrant dock at the bottom.
+                            </div>
+                        </details>
+
+                        <details className={styles.faqItem}>
+                            <summary className={styles.faqSummary}>
+                                <span>How do I edit a task&rsquo;s text, due date, or priority?</span>
+                                <ChevronIcon />
+                            </summary>
+                            <div className={styles.faqAnswer}>
+                                Tap the menu or pencil button on any Matrix task card, double-tap a node in
+                                Orbit Arena, or tap the headline in Deep Focus mode.
+                            </div>
+                        </details>
+
+                        <details className={styles.faqItem}>
+                            <summary className={styles.faqSummary}>
+                                <span>How do I switch between Matrix and Orbit views?</span>
+                                <ChevronIcon />
+                            </summary>
+                            <div className={styles.faqAnswer}>
+                                Open the navigation sidebar from the top-left button to choose your
+                                default workspace view (Matrix or Orbit) and switch between Dark and Light
+                                appearance.
+                            </div>
+                        </details>
+
+                        <details className={styles.faqItem}>
+                            <summary className={styles.faqSummary}>
+                                <span>How do I delete my account and cloud data?</span>
+                                <ChevronIcon />
+                            </summary>
+                            <div className={styles.faqAnswer}>
+                                Open the navigation sidebar and select <strong>Delete Account</strong>{" "}
+                                to permanently remove your authentication record and synced cloud tasks,
+                                or email{" "}
                                 <a href="mailto:me@louisphilipshahim.com?subject=Slate%20Account%20Deletion">
                                     me@louisphilipshahim.com
                                 </a>
                                 .
-                            </li>
-                        </ul>
+                            </div>
+                        </details>
                     </div>
                 </section>
             </div>
