@@ -10,9 +10,7 @@ export default function SlatePrivacyPage() {
     return (
         <>
             <div className={styles.pageIntro}>
-                <h1>
-                    Privacy <span className={styles.accentText}>Policy</span>
-                </h1>
+                <h1>Privacy Policy</h1>
                 <p>
                     Your tasks are personal. Here is exactly what data Slate handles, why, and
                     how you stay in full control.
@@ -22,7 +20,7 @@ export default function SlatePrivacyPage() {
             <div className={styles.wrapper}>
 
                 <article className={styles.proseCard}>
-                    <p className={styles.meta}>Last updated: December 3, 2026</p>
+                    <span className={styles.metaPill}>Last updated: December 3, 2026</span>
 
                     <div className={styles.sectionBlock}>
                         <h2>1. Overview</h2>

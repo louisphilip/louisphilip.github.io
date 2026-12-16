@@ -11,9 +11,7 @@ export default function SlateTermsPage() {
     return (
         <>
             <div className={styles.pageIntro}>
-                <h1>
-                    Terms of <span className={styles.accentText}>Use</span>
-                </h1>
+                <h1>Terms of Use</h1>
                 <p>
                     Simple, fair terms governing your use of Slate across Apple platforms and the
                     web.
@@ -23,7 +21,7 @@ export default function SlateTermsPage() {
             <div className={styles.wrapper}>
 
                 <article className={styles.proseCard}>
-                    <p className={styles.meta}>Last updated: December 3, 2026</p>
+                    <span className={styles.metaPill}>Last updated: December 3, 2026</span>
 
                     <div className={styles.sectionBlock}>
                         <h2>1. Acceptance of Terms</h2>
