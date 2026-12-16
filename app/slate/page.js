@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./slate.module.scss";
 
@@ -38,6 +39,14 @@ export default function SlatePage() {
     return (
         <>
             <div className={styles.pageIntro}>
+                <Image
+                    src="/slate-app-icon.png"
+                    alt="Slate app icon"
+                    width={64}
+                    height={64}
+                    className={styles.heroAppIcon}
+                    priority
+                />
                 <h1>
                     Focus &amp; <span className={styles.accentText}>Task Matrix</span>
                 </h1>

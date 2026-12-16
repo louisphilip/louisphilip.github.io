@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "@/app/slate/slate.module.scss";
@@ -19,12 +20,14 @@ export default function SlateShell({ children }) {
             <header className={styles.slateTopbar}>
                 <div className={styles.slateTopbarInner}>
                     <Link href="/slate" className={styles.brand}>
-                        <span className={styles.brandMark} aria-hidden="true">
-                            <span className={styles.q1} />
-                            <span className={styles.q2} />
-                            <span className={styles.q3} />
-                            <span className={styles.q4} />
-                        </span>
+                        <Image
+                            src="/slate-app-icon.png"
+                            alt="Slate app icon"
+                            width={28}
+                            height={28}
+                            className={styles.brandIcon}
+                            priority
+                        />
                         <span className={styles.brandName}>Slate</span>
                     </Link>
 

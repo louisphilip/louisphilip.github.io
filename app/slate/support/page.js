@@ -1,3 +1,4 @@
+import Image from "next/image";
 import styles from "../slate.module.scss";
 
 export const metadata = {
@@ -10,6 +11,14 @@ export default function SlateSupportPage() {
     return (
         <>
             <div className={styles.pageIntro}>
+                <Image
+                    src="/slate-app-icon.png"
+                    alt="Slate app icon"
+                    width={64}
+                    height={64}
+                    className={styles.heroAppIcon}
+                    priority
+                />
                 <h1>
                     Slate <span className={styles.accentText}>Support</span>
                 </h1>
